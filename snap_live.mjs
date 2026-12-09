@@ -194,7 +194,7 @@ writeFileSync(join(OUT, "PLAN.md"), `# Snap 1.3 live test, rule decided before t
 
 Started ${iso()}. ${COINS.length} USDⓈ-M perpetuals, Snap asked on minutes at least ${THRESHOLD}x a coin's usual
 (price move, liquidations or open-interest change), long / short / no trade for 30 minutes, $${NOTIONAL} a trade,
-${FEE * 100}% fee each way at the live best bid or ask. Paper only.
+${FEE * 100}% fee each way at the live best bid or ask. Scored on paper.
 
 Pass if, over every trigger Snap answered and that closed:
 1. Snap's total net P&L (no trade counts as 0) is higher than each of: always fade the move, always follow it,
