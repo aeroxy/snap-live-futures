@@ -88,6 +88,7 @@ if (!COINS.includes("BTCUSDT")) throw new Error("BTCUSDT isn't among the coins, 
 const demoOn = !o["no-demo"] && !!process.env.BINANCE_DEMO_API_KEY && !!process.env.BINANCE_DEMO_PRIVATE_KEY;
 const demoKey = demoOn ? createPrivateKey(readFileSync(process.env.BINANCE_DEMO_PRIVATE_KEY.replace(/^~(?=\/)/, homedir()))) : null;
 const DEMO_RULES = new Map();
+let demoWalletStart = null;      // USDT in the demo wallet when the run starts, to set beside the wallet at the end
 async function demo(method, path, params = {}) {
   const q = new URLSearchParams({ ...params, timestamp: Date.now(), recvWindow: 5000 });
   q.set("signature", sign(null, Buffer.from(q.toString()), demoKey).toString("base64"));
@@ -157,6 +158,7 @@ if (demoOn) {
   }
   const skipped = COINS.filter((s) => !DEMO_RULES.has(s));
   console.log(`demo exchange: ${DEMO_RULES.size} of ${COINS.length} coins set to isolated ${LEVERAGE}x${skipped.length ? `; paper only for ${skipped.join(", ")}` : ""}${held.size ? `; already holding ${[...held].join(", ")}` : ""}`);
+  demoWalletStart = await demo("GET", "/fapi/v3/account").then((a) => +a.totalWalletBalance, () => null);
   if (o["demo-check"]) {
     const s = o["demo-check"];
     const book = await rest("/fapi/v1/ticker/bookTicker", { symbol: s });
@@ -189,7 +191,7 @@ await Promise.all(COINS.map(async (s) => {
 
 writeFileSync(join(OUT, "run.json"), JSON.stringify({ started: iso(), hours: +o.hours, model: o["no-snap"] ? null : MODEL, coins: COINS,
   threshold: THRESHOLD, floors: FLOORS, baselineMinutes: BASELINE, warmMinutes: WARM, holdMinutes: HOLD / 60_000, notional: NOTIONAL,
-  feeEachWay: FEE, bookLean: BOOK_LEAN, demo: demoOn ? { exchange: DEMO, leverage: LEVERAGE, margin: "isolated", coins: [...DEMO_RULES.keys()] } : null }, null, 2));
+  feeEachWay: FEE, bookLean: BOOK_LEAN, demo: demoOn ? { exchange: DEMO, leverage: LEVERAGE, margin: "isolated", coins: [...DEMO_RULES.keys()], walletStart: demoWalletStart } : null }, null, 2));
 writeFileSync(join(OUT, "PLAN.md"), `# Snap 1.3 live test, rule decided before the run
 
 Started ${iso()}. ${COINS.length} USDⓈ-M perpetuals, Snap asked on minutes at least ${THRESHOLD}x a coin's usual
@@ -211,7 +213,8 @@ Also reported, not deciding: each of Snap's trades is sent as a real market orde
 paper fills. The demo exchange's book doesn't track live for every coin (on 2026-12-09 BTC's demo mid sat 8-14 bps below
 live with a 6 bps spread, SOL's 26-29 bps below; ETH, DOGE and XRP matched live within 3 bps), so each order also logs
 the demo's own best bid and ask, to tell its offset from live apart from slippage on the order.
-${DEMO_RULES.size} of ${COINS.length} coins can trade there.
+${DEMO_RULES.size} of ${COINS.length} coins can trade there.${demoWalletStart == null ? "" : ` The demo wallet holds ${demoWalletStart} USDT at the start
+and is read again after the last trade closes.`}
 ` : ""}`);
 
 // Live data. Partial order books and mark prices for each coin, and liquidations for every symbol.
@@ -550,6 +553,11 @@ async function shutdown(why) {
   log("health", { at: iso(), event: "stop", why, triggers: stats.triggers, snapCalls: stats.snapCalls, snapErrors: stats.snapErrors, open: open.size });
   // Close what's still open: on paper as at a normal exit, and any demo position with it.
   await Promise.allSettled([...open.values()].map((t) => close(t)));
+  if (demoOn) {
+    const wallet = await demo("GET", "/fapi/v3/account").then((a) => ({ wallet: +a.totalWalletBalance, unrealized: +a.totalUnrealizedProfit }),
+      (e) => ({ error: String(e?.message ?? e).slice(0, 200) }));
+    log("health", { at: iso(), event: "demo_wallet", ...wallet });
+  }
   for (const f of Object.values(ws)) try { f.socket?.close(); } catch {}
   setTimeout(() => process.exit(0), 500);
 }
