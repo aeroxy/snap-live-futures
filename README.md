@@ -51,10 +51,27 @@ None of this was decided before the run.
 
 Each stopped run's folder has a `STOPPED.md` that explains what happened. Both fail the same rule, as a side result.
 
+## Follow-up: the same day's headlines
+
+[`headlines/`](headlines) tests whether Snap can trade the news. Snap 1.3 read the 1,160 crypto headline-coin pairs published during the clean run. It answered each one twice: once from the headline alone, and once with the market data the run recorded at that minute.
+
+Snap was asked on 11 Dec, after the fact. Snap 1.3 came out on 7 Dec, so it can't have learned these headlines. The rule ([PLAN.md](headlines/PLAN.md), `5cbbd7d`) was pushed 8 seconds before Snap's first answer.
+
+**Verdict: fail.** The rule was decided at the 1-hour hold, over 797 headlines.
+
+- **With the market data,** Snap traded 26 times and made $27.61 on paper.
+  - It beat 84.6% of random strategies. The rule needed 95%.
+  - The bid/ask rule made more, $75.35.
+  - All 26 of its trades went the way the price had already moved.
+- **From the headline alone,** Snap lost $42.46 on 21 trades.
+
+The full report: [aero.oops.wtf/p/snap-trading-headlines](https://aero.oops.wtf/p/snap-trading-headlines).
+
 ## Check it
 
 ```
 node snap_live_score.mjs runs/2026-12-09T08-46-12   # applies the rule and prints the verdict
+node headlines/score.mjs                            # the headline test's rule
 ```
 
 This needs Node 22 or later, and nothing else to install.
@@ -65,6 +82,7 @@ This needs Node 22 or later, and nothing else to install.
 |---|---|
 | `snap_live.mjs` | The runner: what it watches, when it asks Snap, how it trades |
 | `snap_live_score.mjs` | The scorer, which applies a run's PLAN.md rule |
+| `headlines/` | The headline test: its plan, scripts, the headlines, Snap's answers, and the Binance candles and funding history its scorer saved |
 | `runs/<start>/` | One folder per start. Each has `PLAN.md`, `run.json`, and `events`, `minutes`, `liquidations` and `health` JSONL files. The clean run adds the demo account's `demo-income.jsonl`; the stopped runs add `STOPPED.md` |
 
 ## Run it yourself
