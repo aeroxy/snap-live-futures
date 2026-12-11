@@ -1,0 +1,849 @@
+{
+ "note": "The 50 coins of runs/2026-12-09T08-46-12. 'searches' only decide what is fetched from Google News. 'title' decides which coins a headline is about: 'names' match in any case and 'tickers' only as written (a leading $ is fine), both as whole words; '*_ctx' ones count only when the title also has one of 'context_words'; 'exclude' phrases are removed first. Before matching, a title loses a last word cut off with '...', and a title matching any of 'ignore_titles' (quote, converter and odds pages, not news) is dropped.",
+ "context_words": [
+  "airdrop",
+  "altcoin",
+  "altcoins",
+  "binance",
+  "bitcoin",
+  "blockchain",
+  "btc",
+  "bybit",
+  "coin",
+  "coinbase",
+  "coins",
+  "crypto",
+  "cryptocurrency",
+  "defi",
+  "delist",
+  "delisting",
+  "dex",
+  "etf",
+  "eth",
+  "ethereum",
+  "exchange",
+  "futures",
+  "layer 1",
+  "layer 2",
+  "layer-1",
+  "layer-2",
+  "listed",
+  "listing",
+  "mainnet",
+  "market cap",
+  "meme coin",
+  "memecoin",
+  "okx",
+  "on-chain",
+  "onchain",
+  "perp",
+  "perpetual",
+  "plunge",
+  "plunges",
+  "price",
+  "rally",
+  "rlusd",
+  "solana",
+  "stablecoin",
+  "staking",
+  "surge",
+  "surges",
+  "testnet",
+  "token",
+  "tokenised",
+  "tokenization",
+  "tokenized",
+  "tokens",
+  "tvl",
+  "upbit",
+  "validator",
+  "validators",
+  "wallet",
+  "wallets",
+  "web3",
+  "whale",
+  "whales"
+ ],
+ "coins": [
+  {
+   "symbol": "BTCUSDT",
+   "name": "Bitcoin",
+   "searches": [
+    "bitcoin"
+   ],
+   "title": {
+    "names": [
+     "bitcoin"
+    ],
+    "tickers": [
+     "BTC"
+    ],
+    "exclude": [
+     "bitcoin cash",
+     "bitcoin sv"
+    ]
+   }
+  },
+  {
+   "symbol": "ETHUSDT",
+   "name": "Ethereum",
+   "searches": [
+    "ethereum OR ether"
+   ],
+   "title": {
+    "names": [
+     "ethereum",
+     "ether"
+    ],
+    "tickers": [
+     "ETH"
+    ]
+   }
+  },
+  {
+   "symbol": "SOLUSDT",
+   "name": "Solana",
+   "searches": [
+    "solana"
+   ],
+   "title": {
+    "names": [
+     "solana"
+    ],
+    "tickers": [
+     "SOL"
+    ]
+   }
+  },
+  {
+   "symbol": "ZETAUSDT",
+   "name": "ZetaChain",
+   "searches": [
+    "zetachain"
+   ],
+   "title": {
+    "names": [
+     "zetachain"
+    ],
+    "tickers": [
+     "ZETA"
+    ]
+   }
+  },
+  {
+   "symbol": "ZECUSDT",
+   "name": "Zcash",
+   "searches": [
+    "zcash"
+   ],
+   "title": {
+    "names": [
+     "zcash"
+    ],
+    "tickers": [
+     "ZEC"
+    ]
+   }
+  },
+  {
+   "symbol": "EDENUSDT",
+   "name": "OpenEden",
+   "searches": [
+    "openeden"
+   ],
+   "title": {
+    "names": [
+     "openeden"
+    ],
+    "tickers_ctx": [
+     "EDEN"
+    ]
+   }
+  },
+  {
+   "symbol": "XRPUSDT",
+   "name": "XRP",
+   "searches": [
+    "XRP",
+    "ripple"
+   ],
+   "title": {
+    "names": [
+     "xrp"
+    ],
+    "tickers_ctx": [
+     "Ripple"
+    ]
+   }
+  },
+  {
+   "symbol": "HYPEUSDT",
+   "name": "Hyperliquid",
+   "searches": [
+    "hyperliquid"
+   ],
+   "title": {
+    "names": [
+     "hyperliquid"
+    ],
+    "tickers": [
+     "HYPE"
+    ]
+   }
+  },
+  {
+   "symbol": "ENAUSDT",
+   "name": "Ethena",
+   "searches": [
+    "ethena"
+   ],
+   "title": {
+    "names": [
+     "ethena"
+    ],
+    "tickers": [
+     "ENA"
+    ]
+   }
+  },
+  {
+   "symbol": "NEARUSDT",
+   "name": "NEAR Protocol",
+   "searches": [
+    "\"near protocol\"",
+    "NEAR token"
+   ],
+   "title": {
+    "names": [
+     "near protocol"
+    ],
+    "tickers": [
+     "NEAR"
+    ]
+   }
+  },
+  {
+   "symbol": "STRKUSDT",
+   "name": "Starknet",
+   "searches": [
+    "starknet"
+   ],
+   "title": {
+    "names": [
+     "starknet"
+    ],
+    "tickers": [
+     "STRK"
+    ]
+   }
+  },
+  {
+   "symbol": "BNBUSDT",
+   "name": "BNB",
+   "searches": [
+    "BNB"
+   ],
+   "title": {
+    "tickers": [
+     "BNB"
+    ]
+   }
+  },
+  {
+   "symbol": "1000PEPEUSDT",
+   "name": "Pepe",
+   "searches": [
+    "pepe crypto"
+   ],
+   "title": {
+    "names_ctx": [
+     "pepe"
+    ],
+    "tickers": [
+     "PEPE"
+    ]
+   }
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "name": "Dogecoin",
+   "searches": [
+    "dogecoin"
+   ],
+   "title": {
+    "names": [
+     "dogecoin"
+    ],
+    "tickers_ctx": [
+     "DOGE"
+    ]
+   }
+  },
+  {
+   "symbol": "TRUSTUSDT",
+   "name": "Intuition",
+   "searches": [
+    "intuition crypto",
+    "TRUST token"
+   ],
+   "title": {
+    "names_ctx": [
+     "intuition"
+    ],
+    "tickers_ctx": [
+     "TRUST"
+    ]
+   }
+  },
+  {
+   "symbol": "RIVERUSDT",
+   "name": "River",
+   "searches": [
+    "river crypto",
+    "RIVER token"
+   ],
+   "title": {
+    "names": [
+     "river protocol",
+     "river token"
+    ],
+    "tickers_ctx": [
+     "RIVER"
+    ]
+   }
+  },
+  {
+   "symbol": "BTWUSDT",
+   "name": "Bitway",
+   "searches": [
+    "bitway"
+   ],
+   "title": {
+    "names": [
+     "bitway"
+    ],
+    "tickers_ctx": [
+     "BTW"
+    ]
+   }
+  },
+  {
+   "symbol": "INITUSDT",
+   "name": "Initia",
+   "searches": [
+    "initia"
+   ],
+   "title": {
+    "names_ctx": [
+     "initia"
+    ],
+    "tickers": [
+     "INIT"
+    ]
+   }
+  },
+  {
+   "symbol": "POWERUSDT",
+   "name": "Power Protocol",
+   "searches": [
+    "\"power protocol\"",
+    "POWER token"
+   ],
+   "title": {
+    "names": [
+     "power protocol"
+    ],
+    "tickers_ctx": [
+     "POWER"
+    ]
+   }
+  },
+  {
+   "symbol": "AAVEUSDT",
+   "name": "Aave",
+   "searches": [
+    "aave"
+   ],
+   "title": {
+    "names": [
+     "aave"
+    ]
+   }
+  },
+  {
+   "symbol": "FIGHTUSDT",
+   "name": "FIGHT",
+   "searches": [
+    "FIGHT token",
+    "FIGHT crypto"
+   ],
+   "title": {
+    "tickers_ctx": [
+     "FIGHT"
+    ]
+   }
+  },
+  {
+   "symbol": "NMRUSDT",
+   "name": "Numeraire",
+   "searches": [
+    "numeraire",
+    "numerai"
+   ],
+   "title": {
+    "names": [
+     "numeraire",
+     "numerai"
+    ],
+    "tickers": [
+     "NMR"
+    ]
+   }
+  },
+  {
+   "symbol": "PORTALUSDT",
+   "name": "Portal",
+   "searches": [
+    "portal crypto",
+    "PORTAL token"
+   ],
+   "title": {
+    "names": [
+     "portal token",
+     "portal gaming"
+    ],
+    "tickers_ctx": [
+     "PORTAL"
+    ]
+   }
+  },
+  {
+   "symbol": "LINKUSDT",
+   "name": "Chainlink",
+   "searches": [
+    "chainlink"
+   ],
+   "title": {
+    "names": [
+     "chainlink"
+    ],
+    "tickers_ctx": [
+     "LINK"
+    ]
+   }
+  },
+  {
+   "symbol": "ADAUSDT",
+   "name": "Cardano",
+   "searches": [
+    "cardano"
+   ],
+   "title": {
+    "names": [
+     "cardano"
+    ],
+    "tickers_ctx": [
+     "ADA"
+    ]
+   }
+  },
+  {
+   "symbol": "SUIUSDT",
+   "name": "Sui",
+   "searches": [
+    "sui crypto"
+   ],
+   "title": {
+    "tickers": [
+     "Sui",
+     "SUI"
+    ]
+   }
+  },
+  {
+   "symbol": "EVAAUSDT",
+   "name": "EVAA Protocol",
+   "searches": [
+    "evaa"
+   ],
+   "title": {
+    "names": [
+     "evaa"
+    ]
+   }
+  },
+  {
+   "symbol": "UNIUSDT",
+   "name": "Uniswap",
+   "searches": [
+    "uniswap"
+   ],
+   "title": {
+    "names": [
+     "uniswap"
+    ],
+    "tickers_ctx": [
+     "UNI"
+    ]
+   }
+  },
+  {
+   "symbol": "BCHUSDT",
+   "name": "Bitcoin Cash",
+   "searches": [
+    "\"bitcoin cash\""
+   ],
+   "title": {
+    "names": [
+     "bitcoin cash"
+    ],
+    "tickers": [
+     "BCH"
+    ]
+   }
+  },
+  {
+   "symbol": "ALGOUSDT",
+   "name": "Algorand",
+   "searches": [
+    "algorand"
+   ],
+   "title": {
+    "names": [
+     "algorand"
+    ],
+    "tickers": [
+     "ALGO"
+    ]
+   }
+  },
+  {
+   "symbol": "PIEVERSEUSDT",
+   "name": "Pieverse",
+   "searches": [
+    "pieverse"
+   ],
+   "title": {
+    "names": [
+     "pieverse"
+    ]
+   }
+  },
+  {
+   "symbol": "PUMPUSDT",
+   "name": "Pump.fun",
+   "searches": [
+    "pump.fun",
+    "PUMP token"
+   ],
+   "title": {
+    "names": [
+     "pump.fun",
+     "pumpfun"
+    ],
+    "tickers_ctx": [
+     "PUMP"
+    ]
+   }
+  },
+  {
+   "symbol": "FFUSDT",
+   "name": "Falcon Finance",
+   "searches": [
+    "\"falcon finance\""
+   ],
+   "title": {
+    "names": [
+     "falcon finance"
+    ],
+    "tickers_ctx": [
+     "FF"
+    ]
+   }
+  },
+  {
+   "symbol": "BLESSUSDT",
+   "name": "Bless",
+   "searches": [
+    "bless crypto",
+    "BLESS token"
+   ],
+   "title": {
+    "names": [
+     "bless network",
+     "bless token"
+    ],
+    "tickers_ctx": [
+     "BLESS"
+    ]
+   }
+  },
+  {
+   "symbol": "PAXGUSDT",
+   "name": "PAX Gold",
+   "searches": [
+    "\"pax gold\" OR paxg"
+   ],
+   "title": {
+    "names": [
+     "pax gold",
+     "paxg",
+     "paxos gold"
+    ]
+   }
+  },
+  {
+   "symbol": "FETUSDT",
+   "name": "Artificial Superintelligence Alliance",
+   "searches": [
+    "fetch.ai OR \"artificial superintelligence alliance\" OR \"FET token\""
+   ],
+   "title": {
+    "names": [
+     "fetch.ai",
+     "artificial superintelligence alliance",
+     "asi alliance"
+    ],
+    "tickers": [
+     "FET"
+    ]
+   }
+  },
+  {
+   "symbol": "AVAXUSDT",
+   "name": "Avalanche",
+   "searches": [
+    "avax",
+    "avalanche crypto"
+   ],
+   "title": {
+    "names_ctx": [
+     "avalanche"
+    ],
+    "tickers": [
+     "AVAX"
+    ]
+   }
+  },
+  {
+   "symbol": "XMRUSDT",
+   "name": "Monero",
+   "searches": [
+    "monero"
+   ],
+   "title": {
+    "names": [
+     "monero"
+    ],
+    "tickers": [
+     "XMR"
+    ]
+   }
+  },
+  {
+   "symbol": "TRUMPUSDT",
+   "name": "Official Trump",
+   "searches": [
+    "trump memecoin",
+    "\"TRUMP token\"",
+    "\"official trump\" coin"
+   ],
+   "title": {
+    "names": [
+     "trump memecoin",
+     "trump meme coin",
+     "official trump",
+     "trump coin",
+     "trump token",
+     "$trump"
+    ]
+   }
+  },
+  {
+   "symbol": "WLDUSDT",
+   "name": "Worldcoin",
+   "searches": [
+    "worldcoin"
+   ],
+   "title": {
+    "names": [
+     "worldcoin"
+    ],
+    "tickers": [
+     "WLD"
+    ]
+   }
+  },
+  {
+   "symbol": "LTCUSDT",
+   "name": "Litecoin",
+   "searches": [
+    "litecoin"
+   ],
+   "title": {
+    "names": [
+     "litecoin"
+    ],
+    "tickers": [
+     "LTC"
+    ]
+   }
+  },
+  {
+   "symbol": "FILUSDT",
+   "name": "Filecoin",
+   "searches": [
+    "filecoin"
+   ],
+   "title": {
+    "names": [
+     "filecoin"
+    ],
+    "tickers": [
+     "FIL"
+    ]
+   }
+  },
+  {
+   "symbol": "ONDOUSDT",
+   "name": "Ondo",
+   "searches": [
+    "ondo"
+   ],
+   "title": {
+    "names": [
+     "ondo finance"
+    ],
+    "names_ctx": [
+     "ondo"
+    ],
+    "tickers": [
+     "ONDO"
+    ]
+   }
+  },
+  {
+   "symbol": "HEIUSDT",
+   "name": "Heima",
+   "searches": [
+    "heima"
+   ],
+   "title": {
+    "names": [
+     "heima"
+    ],
+    "tickers": [
+     "HEI"
+    ]
+   }
+  },
+  {
+   "symbol": "TAOUSDT",
+   "name": "Bittensor",
+   "searches": [
+    "bittensor"
+   ],
+   "title": {
+    "names": [
+     "bittensor"
+    ],
+    "tickers_ctx": [
+     "TAO"
+    ]
+   }
+  },
+  {
+   "symbol": "AGTUSDT",
+   "name": "Alaya AI",
+   "searches": [
+    "\"alaya ai\"",
+    "AGT token"
+   ],
+   "title": {
+    "names_ctx": [
+     "alaya"
+    ],
+    "tickers_ctx": [
+     "AGT"
+    ]
+   }
+  },
+  {
+   "symbol": "KATUSDT",
+   "name": "Katana",
+   "searches": [
+    "katana crypto",
+    "KAT token"
+   ],
+   "title": {
+    "names_ctx": [
+     "katana"
+    ],
+    "tickers": [
+     "KAT"
+    ]
+   }
+  },
+  {
+   "symbol": "INJUSDT",
+   "name": "Injective",
+   "searches": [
+    "injective"
+   ],
+   "title": {
+    "names": [
+     "injective"
+    ],
+    "tickers": [
+     "INJ"
+    ]
+   }
+  },
+  {
+   "symbol": "CKBUSDT",
+   "name": "Nervos Network",
+   "searches": [
+    "nervos",
+    "CKB"
+   ],
+   "title": {
+    "names": [
+     "nervos"
+    ],
+    "tickers": [
+     "CKB"
+    ]
+   }
+  },
+  {
+   "symbol": "STARUSDT",
+   "name": "Starpower",
+   "searches": [
+    "starpower",
+    "STAR token"
+   ],
+   "title": {
+    "names": [
+     "starpower"
+    ],
+    "tickers_ctx": [
+     "STAR"
+    ]
+   }
+  }
+ ],
+ "ignore_titles": [
+  "^Convert \\d",
+  "\\bLive Price\\b",
+  "\\bPrice Today\\b",
+  "\\bExchange Rate\\b",
+  "\\bPrediction & Odds\\b",
+  "\\bSeasonal Returns Chart\\b",
+  "\\bInteractive (?:Price|Stock) Chart\\b",
+  "\\bStock Price, News, Quote\\b",
+  "\\bLatest Stock News\\b",
+  "\\bReal Time \\w+ Chart\\b",
+  "\\bUSD Price \\(",
+  "\\bResearch, News & Fundraising\\b"
+ ]
+}

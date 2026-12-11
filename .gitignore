@@ -2,3 +2,7 @@
 *.pem
 node_modules/
 .DS_Store
+
+# The headline test's raw responses: they carry the feeds' article teasers, so only their hashes are published
+headlines/data/raw.jsonl.gz
+headlines/data/cointelegraph-*.xml
